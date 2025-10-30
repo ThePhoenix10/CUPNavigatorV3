@@ -1,0 +1,48 @@
+from flask import Flask, request, jsonify, render_template
+import os
+import json
+import openai
+
+app = Flask(__name__, static_folder='static', template_folder='.')
+
+# Load OpenAI key from environment variable
+openai.api_key = os.getenv("OPENAI_API_KEY")
+
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+@app.route('/tumor', methods=['POST'])
+def tumor_classifier():
+    try:
+        from TumorOriginClassifier import predict_tumor_origin
+        data = request.json
+        result = predict_tumor_origin(data['genes'])
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({'error': str(e)})
+
+@app.route('/workup', methods=['POST'])
+def workup_agent():
+    try:
+        from workup_agent import run_workup_agent
+        data = request.json
+        query = data.get('query', '')
+        result = run_workup_agent(query)
+        return jsonify({'result': result})
+    except Exception as e:
+        return jsonify({'error': str(e)})
+
+@app.route('/therapy', methods=['POST'])
+def therapy_agent():
+    try:
+        from therapy_agent import run_therapy_agent
+        data = request.json
+        query = data.get('query', '')
+        result = run_therapy_agent(query)
+        return jsonify({'result': result})
+    except Exception as e:
+        return jsonify({'error': str(e)})
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)

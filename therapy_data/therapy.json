@@ -1,0 +1,256 @@
+{
+  "HR-positive, HER2-negative": [
+    {
+      "population": "Postmenopausal",
+      "basic": [
+        "Tamoxifen, palliative, and best supportive care should be provided"
+      ],
+      "limited": [
+        "Surgery and tamoxifen when patient presents with certain symptoms",
+        "Sequential hormone therapy"
+      ],
+      "enhanced": [
+        "Sequential hormone therapy",
+        "Aromatase inhibitors (AIs) only if ovarian ablation/ovarian suppression (OA/OS) is available"
+      ]
+    },
+    {
+      "population": "With immediately life-threatening disease or rapid visceral recurrence on adjuvant hormone therapy",
+      "basic": [
+        "Tamoxifen",
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "Single-agent chemotherapy",
+        "Combination regimens may be offered for symptomatic or immediately life-threatening disease"
+      ],
+      "enhanced": [
+        "Single-agent chemotherapy",
+        "Combination regimens may be offered for symptomatic or immediately life-threatening disease"
+      ]
+    },
+    {
+      "population": "Postmenopausal without prior adjuvant hormone therapy",
+      "basic": [
+        "Tamoxifen"
+      ],
+      "limited": [
+        "Tamoxifen (nonsteroidal AI if available)",
+        "Sequential hormone therapy"
+      ],
+      "enhanced": [
+        "A nonsteroidal AI and a CDK4/6 inhibitor"
+      ]
+    },
+    {
+      "population": "Premenopausal",
+      "basic": [
+        "Tamoxifen",
+        "Bilateral oophorectomy"
+      ],
+      "limited": [
+        "Tamoxifen or alternate hormone therapy",
+        "Surgical options (e.g., bilateral oophorectomy; other options: OA/OS)",
+        "Sequential hormone therapy if AI"
+      ],
+      "enhanced": [
+        "Ovarian suppression or ablation in combination with hormonal therapy (or if without prior hormonal therapy, tamoxifen alone or OA/OS alone or ablation alone)",
+        "Sequential hormone therapy"
+      ]
+    },
+    {
+      "population": "Postmenopausal; Premenopausal with treatment-naïve disease",
+      "basic": [
+        "Tamoxifen"
+      ],
+      "limited": [
+        "Tamoxifen or AI",
+        "Nonsteroidal AI if available for postmenopausal",
+        "Tamoxifen with OA/OS if available for premenopausal or AI with OA/OS",
+        "If male patients, then with a gonadotropin-releasing hormone analog"
+      ],
+      "enhanced": [
+        "Nonsteroidal AI + CDK4/6 inhibitor combined with ovarian function suppression (if male patients, then with a gonadotropin-releasing hormone analog)"
+      ]
+    }
+  ],
+
+  "HER2-positive": [
+    {
+      "population": "All HR statuses (first-line)",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "Chemotherapy (anthracyclines, once-weekly paclitaxel, docetaxel, carboplatin)"
+      ],
+      "enhanced": [
+        "Capecitabine",
+        "HER2-targeted therapy (trastuzumab + pertuzumab) + taxane",
+        "If pertuzumab unavailable → chemotherapy + trastuzumab",
+        "If taxane unavailable → vinorelbine or platinum"
+      ]
+    },
+    {
+      "population": "HR-positive (special circumstances: low burden, comorbidities, long disease-free interval)",
+      "basic": [
+        "Single-agent hormone therapy (tamoxifen)"
+      ],
+      "limited": [
+        "Hormonal therapy + ovarian ablation",
+        "Single-agent chemotherapy (anthracyclines, paclitaxel, docetaxel, carboplatin, CMF)"
+      ],
+      "enhanced": [
+        "Hormonal therapy alone (if AI & tamoxifen available)",
+        "HER2-targeted therapy (trastuzumab ± pertuzumab) + chemotherapy or hormonal therapy",
+        "Endocrine therapy alone in highly selected ER+/PR+ HER2+ patients",
+        "In special circumstances → first-line endocrine therapy alone"
+      ]
+    },
+    {
+      "population": "Second-line",
+      "basic": [
+        "Palliative & best supportive care (HER2 testing likely unavailable)"
+      ],
+      "limited": [
+        "Chemotherapy (anthracyclines, docetaxel, paclitaxel, carboplatin, CMF)"
+      ],
+      "enhanced": [
+        "Capecitabine",
+        "Capecitabine + lapatinib",
+        "Trastuzumab + second-line chemotherapy",
+        "Trastuzumab deruxtecan or trastuzumab emtansine",
+        "If ADCs unavailable → capecitabine or lapatinib or trastuzumab + chemotherapy"
+      ]
+    },
+    {
+      "population": "Recurrence ≤12 months post-trastuzumab",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "Chemotherapy (anthracyclines, docetaxel, carboplatin, CMF, capecitabine)"
+      ],
+      "enhanced": [
+        "Trastuzumab deruxtecan or trastuzumab emtansine",
+        "If ADCs unavailable → capecitabine or lapatinib or trastuzumab + chemotherapy"
+      ]
+    }
+  ],
+
+  "Triple-negative": [
+    {
+      "population": "First-line, without known PD-L1",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "Single-agent chemotherapy"
+      ],
+      "enhanced": [
+        "Single-agent chemotherapy preferred"
+      ]
+    },
+    {
+      "population": "First-line, without PD-L1 and symptomatic or immediately life-threatening",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "Single-agent chemotherapy",
+        "Combination chemotherapy if possible"
+      ],
+      "enhanced": [
+        "Single-agent chemotherapy",
+        "Combination chemotherapy if possible"
+      ]
+    },
+    {
+      "population": "First-line, with known PD-L1 & no contraindications",
+      "basic": [
+        "Palliative and best supportive care (PD-L1 testing not available)"
+      ],
+      "limited": [
+        "Single-agent chemotherapy"
+      ],
+      "enhanced": [
+        "Add checkpoint inhibitor to chemotherapy (atezolizumab + nab-paclitaxel or pembrolizumab + chemotherapy)"
+      ]
+    },
+    {
+      "population": "Prior treatment, PD-L1+ & no contraindications",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "Single-agent chemotherapy; sequence taxane or platinum; may offer metronomic chemotherapy"
+      ],
+      "enhanced": [
+        "Single-agent chemotherapy preferred; sequence taxane or platinum; may offer metronomic chemotherapy"
+      ]
+    },
+    {
+      "population": "BRCA1/2 mutations (HR-positive)",
+      "basic": [
+        "Tamoxifen (if ER+, refer to HR+/HER2– or HER2+ recommendations)"
+      ],
+      "limited": [
+        "Palliative and best supportive care",
+        "Tamoxifen + ovarian ablation (OA)",
+        "Aromatase inhibitor + OA"
+      ],
+      "enhanced": [
+        "Single-agent chemotherapy rather than combination chemotherapy",
+        "PARP inhibitor"
+      ]
+    },
+    {
+      "population": "BRCA1/2 mutations, HR-negative, HER2-negative",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "Single-agent chemotherapy"
+      ],
+      "enhanced": [
+        "PARP inhibitor ± chemotherapy"
+      ]
+    },
+    {
+      "population": "HR-positive, HER2-negative, BRCA1/2 mutations (endocrine-resistant)",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "Single-agent chemotherapy; combination regimens for life-threatening disease (prefer carboplatin)"
+      ],
+      "enhanced": [
+        "PARP inhibitor (1st–3rd line; if unavailable → chemotherapy/regimens)"
+      ]
+    },
+    {
+      "population": "Triple-negative with germline BRCA1/2 mutations",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "PARP inhibitor (if mutation known)"
+      ],
+      "enhanced": [
+        "PARP inhibitor (if mutation known)"
+      ]
+    },
+    {
+      "population": "HR-positive with germline BRCA1/2 mutations",
+      "basic": [
+        "Palliative and best supportive care"
+      ],
+      "limited": [
+        "PARP inhibitor (if mutation known)"
+      ],
+      "enhanced": [
+        "PARP inhibitor (if mutation known)"
+      ]
+    }
+  ]
+}

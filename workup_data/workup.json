@@ -1,0 +1,12 @@
+{
+  "Metastatic Breast Cancer WORKUP": {
+    "Assess visceral metastases": "Plain radiography/Ultrasound/CT scans/MRI",
+    "Assess axial skeleton bone metastases": "CT scan (bone windows)/MRI/Bone scintigraphy",
+    "Assess proximal limb bones for fracture risk": "Bone scintigraphy/Plain radiography",
+    "Use MRI for equivocal bone imaging": "",
+    "PET-CT to confirm new metastases": "Only when standard imaging is suspicious but non-diagnostic",
+    "Reassess receptor status on recurrence": "ER and HER2 testing if results would change management",
+    "Do not use bone scintigraphy for response monitoring": "",
+    "Do not use PET-CT for monitoring advanced disease": ""
+  }
+}

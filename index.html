@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CUPNavigatorV3</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+            text-align: center;
+            padding: 50px;
+        }
+        textarea {
+            width: 80%;
+            height: 80px;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+        }
+        #output {
+            margin-top: 20px;
+            white-space: pre-wrap;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>CUPNavigatorV3</h1>
+    <textarea id="inputBox" placeholder="Enter gene list or query..."></textarea><br>
+    <button onclick="runAgent('workup')">Workup Agent</button>
+    <button onclick="runAgent('tumor')">Tumor Origin Classifier</button>
+    <button onclick="runAgent('therapy')">Therapy Agent</button>
+
+    <div id="output"></div>
+
+    <script>
+        async function runAgent(agent) {
+            const query = document.getElementById("inputBox").value.trim();
+            const output = document.getElementById("output");
+            output.innerText = "Processing...";
+            try {
+                const response = await fetch("/" + agent, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query: query, genes: query.split(",") })
+                });
+                const data = await response.json();
+                output.innerText = JSON.stringify(data, null, 2);
+            } catch (err) {
+                output.innerText = "Error: " + err;
+            }
+        }
+    </script>
+</body>
+</html>
