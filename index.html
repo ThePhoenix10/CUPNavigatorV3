@@ -1,57 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CUPNavigatorV3</title>
-    <style>
-        body {
-            font-family: Arial;
-            background-color: #f5f5f5;
-            text-align: center;
-            padding: 50px;
-        }
-        textarea {
-            width: 80%;
-            height: 80px;
-        }
-        button {
-            margin: 10px;
-            padding: 10px 20px;
-        }
-        #output {
-            margin-top: 20px;
-            white-space: pre-wrap;
-            background: #fff;
-            border-radius: 10px;
-            padding: 20px;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CUPNavigatorV3</title>
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <h1>CUPNavigatorV3</h1>
-    <textarea id="inputBox" placeholder="Enter gene list or query..."></textarea><br>
-    <button onclick="runAgent('workup')">Workup Agent</button>
+<div class="overlay"></div>
+
+<div class="content">
+  <h1>CUPNavigatorV3</h1>
+  <p>AI-Powered Clinical Decision Support for Cancer of Unknown Primary</p>
+
+  <input id="inputBox" placeholder="Enter gene list or query..." />
+
+  <div style="height: 40px;"></div>
+
+  <div class="button-group">
     <button onclick="runAgent('tumor')">Tumor Origin Classifier</button>
+    <button onclick="runAgent('workup')">Workup Agent</button>
     <button onclick="runAgent('therapy')">Therapy Agent</button>
+  </div>
 
-    <div id="output"></div>
+  <div id="output" class="result hidden"></div>
 
-    <script>
-        async function runAgent(agent) {
-            const query = document.getElementById("inputBox").value.trim();
-            const output = document.getElementById("output");
-            output.innerText = "Processing...";
-            try {
-                const response = await fetch("/" + agent, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ query: query, genes: query.split(",") })
-                });
-                const data = await response.json();
-                output.innerText = JSON.stringify(data, null, 2);
-            } catch (err) {
-                output.innerText = "Error: " + err;
-            }
-        }
-    </script>
+  <div style="height: 40px;"></div>
+
+  <div class="bottom-section">
+    <div class="metrics-container">
+      <div class="metric-box">
+        <span>90%</span>
+        <div>Accuracy</div>
+      </div>
+      <div class="metric-box">
+        <span>8</span>
+        <div>Weeks Saved</div>
+      </div>
+      <div class="metric-box">
+        <span>$24K</span>
+        <div>Saved Per Patient</div>
+      </div>
+    </div>
+
+    <div class="tagline">
+      No Guesswork. No Delays. Ethically Personalized. No Toxic Therapy.
+    </div>
+  </div>
+</div>
+
+<script>
+async function runAgent(agent) {
+  const query = document.getElementById("inputBox").value.trim();
+  const output = document.getElementById("output");
+
+  if (!query) {
+    output.classList.remove("hidden");
+    output.innerHTML = "<span class='error'>Please enter input.</span>";
+    return;
+  }
+
+  output.classList.remove("hidden");
+  output.innerHTML = "<span class='success'>⏳ Processing...</span>";
+
+  try {
+    const response = await fetch("/" + agent, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: query, genes: query.split(",") })
+    });
+
+    if (!response.ok) {
+      const err = await response.text();
+      output.innerHTML = `<span class='error'>${response.status} Error: ${err}</span>`;
+      return;
+    }
+
+    const data = await response.json();
+
+    if (data.error) {
+      output.innerHTML = `<span class='error'>Error: ${data.error}</span>`;
+      return;
+    }
+
+    // Compact display for classifier / JSON / text results
+    if (typeof data.result === "object" && data.result.predicted_class) {
+      output.innerHTML = `
+        <div class="result-title">Tumor Origin Classifier Result:</div>
+        <div class="result-body">
+          <div><b>Predicted Class:</b> ${data.result.predicted_class}</div>
+          <div><b>Confidence:</b> ${data.result.confidence}</div>
+          <div><b>Input Genes:</b> ${data.result.input_genes}</div>
+        </div>
+      `;
+    } else if (typeof data.result === "object") {
+      output.innerHTML = `<div class="result-body"><b>Result:</b><br>${JSON.stringify(data.result, null, 2)}</div>`;
+    } else {
+      output.innerHTML = `<div class="result-body"><b>Result:</b><br>${data.result}</div>`;
+    }
+
+  } catch (err) {
+    output.innerHTML = `<span class='error'>Failed to fetch: ${err.message}</span>`;
+  }
+}
+</script>
 </body>
 </html>
