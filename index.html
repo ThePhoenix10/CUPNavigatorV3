@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CUPNavigatorV3</title>
-<link rel="stylesheet" href="style.css" />
+<!-- ✅ Proper Flask static reference -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <div class="overlay"></div>
@@ -83,7 +84,6 @@ async function runAgent(agent) {
       return;
     }
 
-    // Compact display for classifier / JSON / text results
     if (typeof data.result === "object" && data.result.predicted_class) {
       output.innerHTML = `
         <div class="result-title">Tumor Origin Classifier Result:</div>
