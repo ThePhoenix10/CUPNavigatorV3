@@ -3,6 +3,7 @@ import os
 import json
 import openai
 
+
 app = Flask(__name__, static_folder='static', template_folder='.')
 
 # Load OpenAI key from environment variable
