@@ -1,34 +1,48 @@
 import os
-import json
-from llama_index.core import VectorStoreIndex, Document
+import openai
+from llama_index.core import SimpleDirectoryReader, VectorStoreIndex, ServiceContext
 from llama_index.llms.openai import OpenAI
 from llama_index.embeddings.openai import OpenAIEmbedding
 
-# 🔑 Load API key
-os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY", "")
+# Load the OpenAI API key from environment variable
+openai.api_key = os.getenv("OPENAI_API_KEY")
 
-# 📂 Load NCCN Diagnostic Workup Data
-with open("workup_data/workup.json", "r") as f:
-    data = json.load(f)
+# Build once at startup for performance
+try:
+    llm = OpenAI(model="gpt-4o-mini", temperature=0)
+    embed_model = OpenAIEmbedding(model="text-embedding-3-small")
 
-# Convert JSON → Documents
-if isinstance(data, list):
-    documents = [Document(text=json.dumps(item)) for item in data]
+    # Load the local workup data (JSON or text directory)
+    # Replace "workup_data/" with the folder where your NCCN or diagnostic files are stored
+    documents = SimpleDirectoryReader("workup_data").load_data()
+
+    service_context = ServiceContext.from_defaults(llm=llm, embed_model=embed_model)
+    index = VectorStoreIndex.from_documents(documents, service_context=service_context)
+    query_engine = index.as_query_engine()
+except Exception as e:
+    query_engine = None
+    init_error = str(e)
 else:
-    documents = [Document(text=json.dumps(data))]
+    init_error = None
 
-# 🧠 Build RAG Pipeline (load once)
-embed_model = OpenAIEmbedding(model="text-embedding-3-large")
-index = VectorStoreIndex.from_documents(documents, embed_model=embed_model)
-llm = OpenAI(model="gpt-4o-mini", api_key=os.environ["OPENAI_API_KEY"])
-query_engine = index.as_query_engine(llm=llm)
 
-def get_workup_result(query: str) -> str:
-    """Return diagnostic workup recommendation for the given cancer type."""
-    if not query.strip():
-        return "Please provide a valid cancer type or query."
+def run_workup_agent(query: str):
+    """
+    Retrieves and generates a diagnostic workup response for a given query.
+    Example:
+      run_workup_agent("Metastatic breast cancer")
+    """
+    if query_engine is None:
+        return f"Error initializing Workup Agent: {init_error}"
+
+    if not query or not query.strip():
+        return "Please provide a diagnostic query."
+
     try:
-        response = query_engine.query(f"What are the diagnostic workup steps for {query}?")
-        return str(response)
+        response = query_engine.query(
+            f"Provide a detailed NCCN-based diagnostic workup plan for {query}. "
+            f"List step-by-step procedures, imaging modalities, and biomarker evaluations."
+        )
+        return response.response
     except Exception as e:
-        return f"⚠️ Error: {str(e)}"
+        return f"Error during query: {str(e)}"
