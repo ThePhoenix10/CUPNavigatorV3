@@ -1,21 +1,19 @@
-# --- Core Frameworks ---
+# --- Core ---
 tensorflow==2.19.0
 keras==3.10.0
-
-# --- Web Framework ---
 Flask==3.0.3
 gunicorn==23.0.0
 
-# --- Data Handling ---
+# --- Data ---
 numpy==1.26.4
 pandas==2.2.3
 scikit-learn==1.5.2
-imblearn==0.0  # wrapper for imbalanced-learn
 imbalanced-learn==0.12.3
-
-# --- OpenAI Integration ---
-openai==1.47.1
-
-# --- Misc (optional but recommended) ---
 protobuf==4.25.3
 h5py==3.11.0
+
+# --- OpenAI & RAG ---
+openai==1.47.1
+llama-index==0.10.58
+llama-index-embeddings-openai==0.1.10
+llama-index-llms-openai==0.1.14
