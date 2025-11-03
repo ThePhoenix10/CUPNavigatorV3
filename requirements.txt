@@ -14,7 +14,6 @@ imblearn==0.0  # wrapper for imbalanced-learn
 imbalanced-learn==0.12.3
 
 # --- OpenAI Integration ---
-openai==1.47.1
 llama-index==0.14.7
 
 # --- Misc (optional but recommended) ---
