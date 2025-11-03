@@ -1,47 +1,58 @@
 import os
+import json
 import openai
-from llama_index.core import SimpleDirectoryReader, VectorStoreIndex, ServiceContext
+from llama_index.core import VectorStoreIndex, Document, StorageContext, load_index_from_storage
 from llama_index.llms.openai import OpenAI
 from llama_index.embeddings.openai import OpenAIEmbedding
+from llama_index.core.settings import Settings
 
-# Load the OpenAI API key from environment variable
+# ✅ Load OpenAI key securely
 openai.api_key = os.getenv("OPENAI_API_KEY")
 
-# Build once at startup for performance
-try:
-    llm = OpenAI(model="gpt-4o-mini", temperature=0)
-    embed_model = OpenAIEmbedding(model="text-embedding-3-small")
+# ✅ Configure new-style settings
+Settings.llm = OpenAI(model="gpt-4o-mini", temperature=0)
+Settings.embed_model = OpenAIEmbedding(model="text-embedding-3-small")
 
-    # Load the local workup data (JSON or text directory)
-    # Replace "workup_data/" with the folder where your NCCN or diagnostic files are stored
-    documents = SimpleDirectoryReader("workup_data").load_data()
+# ✅ Initialize global index variable
+index = None
+init_error = None
 
-    service_context = ServiceContext.from_defaults(llm=llm, embed_model=embed_model)
-    index = VectorStoreIndex.from_documents(documents, service_context=service_context)
-    query_engine = index.as_query_engine()
-except Exception as e:
-    query_engine = None
-    init_error = str(e)
-else:
-    init_error = None
+def initialize_workup_agent():
+    """Initializes the index from JSON file at startup."""
+    global index, init_error
+    try:
+        # Load JSON data (e.g., NCCN or diagnostic knowledge)
+        with open("therapy_data/therapy.json", "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        # Convert each key-value pair to a Document
+        documents = [Document(text=f"{k}: {v}") for k, v in data.items()]
+
+        # Build the vector index
+        index = VectorStoreIndex.from_documents(documents)
+    except Exception as e:
+        init_error = str(e)
+        index = None
+
+# Initialize at import
+initialize_workup_agent()
 
 
 def run_workup_agent(query: str):
-    """
-    Retrieves and generates a diagnostic workup response for a given query.
-    Example:
-      run_workup_agent("Metastatic breast cancer")
-    """
-    if query_engine is None:
+    """Answers diagnostic workup queries."""
+    global index, init_error
+
+    if index is None:
         return f"Error initializing Workup Agent: {init_error}"
 
     if not query or not query.strip():
-        return "Please provide a diagnostic query."
+        return "Please provide a valid diagnostic query."
 
     try:
+        query_engine = index.as_query_engine(similarity_top_k=3)
         response = query_engine.query(
-            f"Provide a detailed NCCN-based diagnostic workup plan for {query}. "
-            f"List step-by-step procedures, imaging modalities, and biomarker evaluations."
+            f"Provide a concise NCCN-based diagnostic workup plan for {query}. "
+            f"List key steps, imaging modalities, and biomarker testing if relevant."
         )
         return response.response
     except Exception as e:
