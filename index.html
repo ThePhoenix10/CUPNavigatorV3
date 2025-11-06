@@ -8,9 +8,28 @@
 </head>
 
 <body>
+
+<!-- ✅ Top Navigation Bar -->
+<header class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-left" onclick="showHome()" style="cursor:pointer;">
+      <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="CUP Navigator Logo" class="logo">
+      <span class="brand-text">CUP Navigator</span>
+    </div>
+    <nav class="navbar-right">
+      <a href="#" onclick="showHome()">Home</a>
+      <a href="#" onclick="showAbout()">About</a>
+      <a href="#">Use Cases</a>
+      <a href="#">Manuscript</a>
+      <a href="#">Book a Demo</a>
+      <a href="#">Contact</a>
+    </nav>
+  </div>
+</header>
+
 <div class="overlay"></div>
 
-<div class="content">
+<div class="content" id="mainContent">
   <h2 class="home-heading">
     AI-Powered Clinical Decision Support for Cancer of Unknown Primary.
   </h2>  
@@ -31,27 +50,17 @@
 
   <div class="bottom-section">
     <div class="metrics-container">
-      <div class="metric-box">
-        <span>90%</span>
-        <div>Accuracy</div>
-      </div>
-      <div class="metric-box">
-        <span>8</span>
-        <div>Weeks Saved</div>
-      </div>
-      <div class="metric-box">
-        <span>$24K</span>
-        <div>Saved Per Patient</div>
-      </div>
+      <div class="metric-box"><span>90%</span><div>Accuracy</div></div>
+      <div class="metric-box"><span>8</span><div>Weeks Saved</div></div>
+      <div class="metric-box"><span>$24K</span><div>Saved Per Patient</div></div>
     </div>
-
     <div class="tagline">
       No Guesswork. No Delays. Ethically Personalized. No Toxic Therapy.
     </div>
   </div>
 </div>
 
-<!-- ✅ Footer (MedTechLabs style) -->
+<!-- ✅ Footer -->
 <footer class="footer">
   <p>
     <span>© 2025 CUP-Navigator ·</span>
@@ -70,6 +79,7 @@
 </div>
 
 <script>
+/* 🔹 Agent Functionality */
 async function runAgent(agent) {
   const query = document.getElementById("inputBox").value.trim();
   const output = document.getElementById("output");
@@ -123,7 +133,53 @@ async function runAgent(agent) {
   }
 }
 
-/* Footer modal logic */
+/* 🔹 SPA: Show About Section */
+function showAbout() {
+  const content = document.getElementById("mainContent");
+  content.innerHTML = `
+    <div class="about-container">
+      <h2 class="about-title">About CUP Navigator</h2>
+      <p class="about-text">
+        CUP Navigator is a research-based AI Clinical Decision Support prototype designed to assist in the diagnostic reasoning of Cancer of Unknown Primary (CUP).<br>
+        The system does not collect, store, or process any personal or identifiable patient information.<br>
+        Inputs consist only of de-identified mutation symbols (e.g., TP53, EGFR).<br>
+        All models were trained using publicly available, de-identified datasets (MSK-MetTropism) and validated on anonymized cases.<br>
+        CUP Navigator is intended solely for educational and research use and should not be used for clinical decision-making.
+      </p>
+    </div>
+  `;
+}
+
+/* 🔹 SPA: Show Home Section */
+function showHome() {
+  const content = document.getElementById("mainContent");
+  content.innerHTML = `
+    <h2 class="home-heading">
+      AI-Powered Clinical Decision Support for Cancer of Unknown Primary.
+    </h2>
+    <input id="inputBox" placeholder="Enter gene list or query..." />
+    <div style="height: 40px;"></div>
+    <div class="button-group">
+      <button onclick="runAgent('tumor')">Tumor Origin Classifier</button>
+      <button onclick="runAgent('workup')">Workup Agent</button>
+      <button onclick="runAgent('therapy')">Therapy Agent</button>
+    </div>
+    <div id="output" class="result hidden"></div>
+    <div style="height: 40px;"></div>
+    <div class="bottom-section">
+      <div class="metrics-container">
+        <div class="metric-box"><span>90%</span><div>Accuracy</div></div>
+        <div class="metric-box"><span>8</span><div>Weeks Saved</div></div>
+        <div class="metric-box"><span>$24K</span><div>Saved Per Patient</div></div>
+      </div>
+      <div class="tagline">
+        No Guesswork. No Delays. Ethically Personalized. No Toxic Therapy.
+      </div>
+    </div>
+  `;
+}
+
+/* 🔹 Footer Modal Logic */
 function showModal(type) {
   const modal = document.getElementById('footerModal');
   const modalText = document.getElementById('modalText');
@@ -149,5 +205,6 @@ window.onclick = function (event) {
   }
 };
 </script>
+
 </body>
 </html>

@@ -5,7 +5,7 @@ body {
   padding: 0;
   text-align: center;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
     url("./Cancer-Genomics.jpeg") no-repeat center center fixed;
   background-size: cover;
   min-height: 100vh;
@@ -14,6 +14,58 @@ body {
   overflow-x: hidden;
 }
 
+/* 🧭 Navigation Bar */
+.navbar {
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 40px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo {
+  height: 50px;
+  width: auto;
+}
+
+.brand-text {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e67300; /* 🔸Dark orange */
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-right a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar-right a:hover {
+  color: #0078d7;
+}
+
+/* 🩵 Heading */
 .home-heading {
   color: #0078d7;
   text-shadow: 0 0 8px rgba(0,120,215,0.2);
@@ -25,8 +77,10 @@ body {
   line-height: 1.3;
 }
 
+/* Overlay */
 .overlay { display: none; }
 
+/* Content */
 .content {
   position: relative;
   z-index: 1;
@@ -49,6 +103,7 @@ p {
   color: #1a1a1a;
 }
 
+/* 🔍 Input */
 input {
   margin: 15px 0 25px 0;
   padding: 12px;
@@ -62,7 +117,7 @@ input {
   background-color: #fff;
 }
 
-/* Buttons */
+/* 🟦 Buttons */
 .button-group {
   display: flex;
   justify-content: center;
@@ -84,9 +139,11 @@ button {
   transition: 0.2s ease-in-out;
 }
 
-button:hover { background-color: #005a9e; }
+button:hover {
+  background-color: #005a9e;
+}
 
-/* Results */
+/* 📊 Results */
 .result {
   background-color: rgba(255, 255, 255, 0.96);
   color: #333;
@@ -117,7 +174,7 @@ button:hover { background-color: #005a9e; }
 
 .hidden { display: none; }
 
-/* Bottom Section */
+/* 🧮 Bottom Section */
 .bottom-section {
   display: flex;
   flex-direction: column;
@@ -162,17 +219,16 @@ button:hover { background-color: #005a9e; }
   text-align: center;
 }
 
-/* Error & Success */
+/* 🚨 Error & Success */
 .error { color: #d9534f; font-weight: bold; }
 .success { color: #0078d7; font-weight: 600; }
 
-/* ⚙️ Footer (MedTechLabs Style) */
+/* ⚙️ Footer */
 .footer {
   text-align: center;
   padding: 1em 0;
   background-color: #f0f0f0;
   border-top: 1px solid #ccc;
-  position: relative;
   width: 100%;
   margin-top: 10px;
 }
@@ -194,7 +250,7 @@ button:hover { background-color: #005a9e; }
   text-decoration: underline;
 }
 
-/* 🪟 Modal Styling */
+/* 🪟 Modal */
 .modal {
   display: none;
   position: fixed;
@@ -229,3 +285,28 @@ button:hover { background-color: #005a9e; }
 }
 
 .close:hover { color: #000; }
+
+/* 🧬 About Section (SPA) */
+.about-container {
+  max-width: 800px;
+  margin: 8px auto 50px auto;   /* 🔧 very small top gap under navbar */
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 10px;
+  padding: 25px 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  text-align: left;
+}
+
+.about-title {
+  color: #0078d7;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.about-text {
+  font-size: 16px;
+  color: #222;
+  line-height: 1.6;
+  white-space: pre-line;
+}
