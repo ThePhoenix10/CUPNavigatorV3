@@ -1,11 +1,9 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CUP Navigator</title>
-
-<!-- ✅ Flask static reference for CSS -->
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
@@ -53,19 +51,23 @@
   </div>
 </div>
 
-<!-- ✅ Footer Section -->
+<!-- ✅ Footer (MedTechLabs style) -->
 <footer class="footer">
-  <div class="footer-container">
-    <div class="footer-links">
-      <a href="#">Privacy Policy</a>
-      <span>·</span>
-      <a href="#">Cookies</a>
-      <span>·</span>
-      <a href="#">Terms & Conditions</a>
-    </div>
-    <p class="footer-copy">© 2025 CUP-Navigator</p>
-  </div>
+  <p>
+    <span>© 2025 CUP-Navigator ·</span>
+    <span class="footer-link" onclick="showModal('privacy')">Privacy Policy</span> ·
+    <span class="footer-link" onclick="showModal('cookies')">Cookies</span> ·
+    <span class="footer-link" onclick="showModal('terms')">Terms & Conditions</span>
+  </p>
 </footer>
+
+<!-- ✅ Modal -->
+<div id="footerModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <p id="modalText"></p>
+  </div>
+</div>
 
 <script>
 async function runAgent(agent) {
@@ -120,6 +122,32 @@ async function runAgent(agent) {
     output.innerHTML = `<span class='error'>Failed to fetch: ${err.message}</span>`;
   }
 }
+
+/* Footer modal logic */
+function showModal(type) {
+  const modal = document.getElementById('footerModal');
+  const modalText = document.getElementById('modalText');
+  if (type === 'privacy') {
+    modalText.innerText =
+      'We value your privacy. Any personal information you provide will only be used for communication or service delivery. We do not share your data with third parties without your consent.';
+  } else if (type === 'cookies') {
+    modalText.innerText =
+      'This website uses cookies to enhance your browsing experience. You can manage or delete cookies anytime in your browser settings.';
+  } else if (type === 'terms') {
+    modalText.innerText =
+      'By using this website, you agree to our Terms & Conditions. All content is provided for informational purposes only.';
+  }
+  modal.style.display = 'block';
+}
+function closeModal() {
+  document.getElementById('footerModal').style.display = 'none';
+}
+window.onclick = function (event) {
+  const modal = document.getElementById('footerModal');
+  if (event.target === modal) {
+    modal.style.display = 'none';
+  }
+};
 </script>
 </body>
 </html>
