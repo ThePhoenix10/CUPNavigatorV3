@@ -12,6 +12,8 @@ body {
   color: #000;
   position: relative;
   overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 /* 🧭 Navigation Bar */
@@ -45,7 +47,7 @@ body {
 .brand-text {
   font-size: 22px;
   font-weight: 700;
-  color: #e67300; /* 🔸Dark orange */
+  color: #e67300; /* 🔸 Dark orange */
 }
 
 .navbar-right {
@@ -82,12 +84,12 @@ body {
 
 /* Content */
 .content {
-  position: relative;
-  z-index: 1;
+  flex: 1; /* ✅ ensures footer stays at bottom */
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 60px 0 60px 0;
+  padding: 60px 0;
+  box-sizing: border-box;
 }
 
 h1 {
@@ -225,12 +227,15 @@ button:hover {
 
 /* ⚙️ Footer */
 .footer {
-  text-align: center;
-  padding: 1em 0;
+  position: fixed;       /* ✅ stays at bottom of viewport */
+  bottom: 0;
+  left: 0;
+  width: 100%;
   background-color: #f0f0f0;
   border-top: 1px solid #ccc;
-  width: 100%;
-  margin-top: 10px;
+  text-align: center;
+  padding: 10px 0;
+  z-index: 5;
 }
 
 .footer p {
@@ -286,10 +291,10 @@ button:hover {
 
 .close:hover { color: #000; }
 
-/* 🧬 About Section (SPA) */
+/* 🧬 About / Ethics Section */
 .about-container {
   max-width: 800px;
-  margin: 8px auto 50px auto;   /* 🔧 very small top gap under navbar */
+  margin: 8px auto 50px auto;
   background: rgba(255, 255, 255, 0.96);
   border-radius: 10px;
   padding: 25px 30px;
@@ -307,6 +312,77 @@ button:hover {
 .about-text {
   font-size: 16px;
   color: #222;
-  line-height: 1.6;
+  line-height: 1.7;
   white-space: pre-line;
+}
+
+.about-text .dot {
+  color: #0078d7;  /* 🔹 Blue dot */
+  font-weight: 900;
+  margin-right: 6px;
+  font-size: 18px;
+}
+
+/* 💡 Use Cases Section */
+.usecases-container {
+  max-width: 900px;
+  margin: 40px auto 100px auto;  /* ✅ gives space above fixed footer */
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  text-align: left;
+}
+
+.usecases-title {
+  color: #0078d7;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.usecases-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 40px;
+}
+
+.usecase-box b {
+  display: block;
+  font-size: 18px;
+  color: #e67300;
+  margin-bottom: 4px;
+}
+
+.usecase-box p {
+  margin: 0;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* 📱 Responsive Adjustments */
+@media (max-width: 768px) {
+  .usecases-grid {
+    grid-template-columns: 1fr;
+  }
+
+  input {
+    width: 85%;
+  }
+
+  .navbar-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .navbar-right {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer {
+    position: relative; /* avoids overlap on small screens */
+  }
 }
