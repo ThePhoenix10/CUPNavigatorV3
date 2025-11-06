@@ -18,8 +18,8 @@
     </div>
     <nav class="navbar-right">
       <a href="#" onclick="showHome()">Home</a>
-      <a href="#" onclick="showAbout()">About</a>
-      <a href="#">Use Cases</a>
+      <a href="#" onclick="showEthicsPrivacy()">Ethics/Privacy</a>
+      <a href="#" onclick="showUseCases()">Use Cases</a>
       <a href="#">Manuscript</a>
       <a href="#">Book a Demo</a>
       <a href="#">Contact</a>
@@ -29,25 +29,20 @@
 
 <div class="overlay"></div>
 
+<!-- ✅ Main Content -->
 <div class="content" id="mainContent">
   <h2 class="home-heading">
     AI-Powered Clinical Decision Support for Cancer of Unknown Primary.
   </h2>  
-  
   <input id="inputBox" placeholder="Enter gene list or query..." />
-
   <div style="height: 40px;"></div>
-
   <div class="button-group">
     <button onclick="runAgent('tumor')">Tumor Origin Classifier</button>
     <button onclick="runAgent('workup')">Workup Agent</button>
     <button onclick="runAgent('therapy')">Therapy Agent</button>
   </div>
-
   <div id="output" class="result hidden"></div>
-
   <div style="height: 40px;"></div>
-
   <div class="bottom-section">
     <div class="metrics-container">
       <div class="metric-box"><span>90%</span><div>Accuracy</div></div>
@@ -133,19 +128,46 @@ async function runAgent(agent) {
   }
 }
 
-/* 🔹 SPA: Show About Section */
-function showAbout() {
+/* 🔹 SPA: Show Ethics/Privacy Section */
+function showEthicsPrivacy() {
   const content = document.getElementById("mainContent");
   content.innerHTML = `
     <div class="about-container">
-      <h2 class="about-title">About CUP Navigator</h2>
+      <h2 class="about-title">Ethics & Privacy</h2>
       <p class="about-text">
-        CUP Navigator is a research-based AI Clinical Decision Support prototype designed to assist in the diagnostic reasoning of Cancer of Unknown Primary (CUP).<br>
-        The system does not collect, store, or process any personal or identifiable patient information.<br>
-        Inputs consist only of de-identified mutation symbols (e.g., TP53, EGFR).<br>
-        All models were trained using publicly available, de-identified datasets (MSK-MetTropism) and validated on anonymized cases.<br>
-        CUP Navigator is intended solely for educational and research use and should not be used for clinical decision-making.
+        <span class="dot">•</span> CUP Navigator is a research-based AI Clinical Decision Support prototype designed to assist in the diagnostic reasoning of Cancer of Unknown Primary (CUP).<br>
+        <span class="dot">•</span> The system does not collect, store, or process any personal or identifiable patient information.<br>
+        <span class="dot">•</span> Inputs consist only of de-identified mutation symbols (e.g., TP53, EGFR).<br>
+        <span class="dot">•</span> All models were trained using publicly available, de-identified datasets (MSK-MetTropism) and validated on anonymized cases.
       </p>
+    </div>
+  `;
+}
+
+/* 🔹 SPA: Show Use Cases Section */
+function showUseCases() {
+  const content = document.getElementById("mainContent");
+  content.innerHTML = `
+    <div class="usecases-container">
+      <h2 class="usecases-title">Use Cases</h2>
+      <div class="usecases-grid">
+        <div class="usecase-box">
+          <b>Tumor Origin Prediction</b>
+          <p>Predicts the primary cancer site from mutation data.</p>
+        </div>
+        <div class="usecase-box">
+          <b>Diagnostic Planning</b>
+          <p>Generates guideline-based next diagnostic steps.</p>
+        </div>
+        <div class="usecase-box">
+          <b>Therapy Recommendation</b>
+          <p>Suggests site-specific treatments from ASCO pathways.</p>
+        </div>
+        <div class="usecase-box">
+          <b>Equitable Deployment</b>
+          <p>Works entirely on de-identified data for global access.</p>
+        </div>
+      </div>
     </div>
   `;
 }
