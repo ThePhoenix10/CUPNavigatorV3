@@ -20,7 +20,7 @@ body {
 .navbar {
   width: 100%;
   background-color: #ffffff;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   position: relative;
   z-index: 10;
 }
@@ -29,38 +29,49 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 40px;
+  padding: 0 40px;           /* removed extra padding */
+  height: 70px;              /* increased slightly to fit logo */
+  box-sizing: border-box;
+  overflow: hidden;          /* ✅ prevents white strip overflow */
 }
 
 .navbar-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
 }
 
 .logo {
-  height: 50px;
+  height: 150px;              /* ✅ balanced size */
   width: auto;
+  display: block;
+  object-fit: contain;       /* ensures clean fit */
 }
 
 .brand-text {
-  font-size: 22px;
-  font-weight: 700;
-  color: #e67300; /* 🔸 Dark orange */
+  font-size: 30px;
+  font-weight: 800;
+  color: #e67300;            /* 🔸 Dark orange */
+  line-height: 1;
+  display: flex;
+  align-items: center;
 }
 
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 30px;
 }
 
 .navbar-right a {
   text-decoration: none;
   color: #000;
+  font-size: 16px;
   font-weight: 500;
   transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
 }
 
 .navbar-right a:hover {
@@ -84,7 +95,7 @@ body {
 
 /* Content */
 .content {
-  flex: 1; /* ✅ ensures footer stays at bottom */
+  flex: 1; /* ensures footer stays at bottom */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -227,7 +238,7 @@ button:hover {
 
 /* ⚙️ Footer */
 .footer {
-  position: fixed;       /* ✅ stays at bottom of viewport */
+  position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
@@ -326,7 +337,7 @@ button:hover {
 /* 💡 Use Cases Section */
 .usecases-container {
   max-width: 900px;
-  margin: 40px auto 100px auto;  /* ✅ gives space above fixed footer */
+  margin: 40px auto 100px auto; /* space above fixed footer */
   background: rgba(255, 255, 255, 0.96);
   border-radius: 10px;
   padding: 30px;
@@ -383,6 +394,6 @@ button:hover {
   }
 
   .footer {
-    position: relative; /* avoids overlap on small screens */
+    position: relative;
   }
 }
