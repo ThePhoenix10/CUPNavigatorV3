@@ -1,4 +1,4 @@
-/* 🌐 Global Page Setup */
+/* 🌐 Global Page Setup */ 
 body {
   font-family: 'Segoe UI', Arial, sans-serif;
   margin: 0;
@@ -20,44 +20,50 @@ body {
 .navbar {
   width: 100%;
   background-color: #ffffff;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   position: relative;
   z-index: 10;
 }
 
+/* ✅ Navbar Container */
 .navbar-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 40px;           /* removed extra padding */
-  height: 70px;              /* increased slightly to fit logo */
+  padding: 0 20px;          /* reduced side padding */
+  height: 80px;
   box-sizing: border-box;
-  overflow: hidden;          /* ✅ prevents white strip overflow */
+  overflow: hidden;
 }
 
+/* ✅ Left side (Logo + Brand Text) */
 .navbar-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 1px;                 /* tighter spacing between logo & text */
   cursor: pointer;
+  margin-left: 0;
 }
 
 .logo {
-  height: 150px;              /* ✅ balanced size */
+  height: 150px;             /* well-sized logo */
   width: auto;
   display: block;
-  object-fit: contain;       /* ensures clean fit */
+  object-fit: contain;
+  margin-left: 0;           /* stick to far left edge */
+  align-items: left;
 }
 
 .brand-text {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 800;
-  color: #e67300;            /* 🔸 Dark orange */
+  color: #e67300;           /* dark orange */
   line-height: 1;
   display: flex;
-  align-items: center;
+  align-items: left;
 }
 
+/* ✅ Right side (Navigation Links) */
 .navbar-right {
   display: flex;
   align-items: center;
@@ -266,42 +272,6 @@ button:hover {
   text-decoration: underline;
 }
 
-/* 🪟 Modal */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 1000;
-  padding-top: 120px;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0, 0, 0, 0.5);
-}
-
-.modal-content {
-  background-color: #fff;
-  margin: auto;
-  padding: 20px;
-  border-radius: 8px;
-  width: 60%;
-  max-width: 600px;
-  color: #333;
-  text-align: left;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-.close {
-  color: #aaa;
-  float: right;
-  font-size: 24px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.close:hover { color: #000; }
-
 /* 🧬 About / Ethics Section */
 .about-container {
   max-width: 800px;
@@ -386,6 +356,7 @@ button:hover {
   .navbar-container {
     flex-direction: column;
     gap: 10px;
+    height: auto;
   }
 
   .navbar-right {
