@@ -10,7 +10,6 @@
 
 <body>
 
-<!-- ✅ Top Navigation Bar -->
 <header class="navbar">
   <div class="navbar-container">
     <div class="navbar-left" onclick="showHome()" style="cursor:pointer;">
@@ -30,7 +29,6 @@
 
 <div class="overlay"></div>
 
-<!-- ✅ Main Content -->
 <div class="content" id="mainContent">
   <h2 class="home-heading">
     AI-Powered Clinical Decision Support for Cancer of Unknown Primary.
@@ -56,7 +54,6 @@
   </div>
 </div>
 
-<!-- ✅ Footer -->
 <footer class="footer">
   <p>
     <span>© 2025 CUP-Navigator ·</span>
@@ -66,7 +63,6 @@
   </p>
 </footer>
 
-<!-- ✅ Modal -->
 <div id="footerModal" class="modal">
   <div class="modal-content">
     <span class="close" onclick="closeModal()">&times;</span>
@@ -75,7 +71,6 @@
 </div>
 
 <script>
-/* 🔹 Agent Functionality */
 async function runAgent(agent) {
   const query = document.getElementById("inputBox").value.trim();
   const output = document.getElementById("output");
@@ -129,7 +124,6 @@ async function runAgent(agent) {
   }
 }
 
-/* 🔹 SPA: Show Ethics/Privacy Section */
 function showEthicsPrivacy() {
   const content = document.getElementById("mainContent");
   content.innerHTML = `
@@ -145,7 +139,6 @@ function showEthicsPrivacy() {
   `;
 }
 
-/* 🔹 SPA: Show Use Cases Section */
 function showUseCases() {
   const content = document.getElementById("mainContent");
   content.innerHTML = `
@@ -173,7 +166,6 @@ function showUseCases() {
   `;
 }
 
-/* 🔹 SPA: Show Home Section */
 function showHome() {
   const content = document.getElementById("mainContent");
   content.innerHTML = `
@@ -202,7 +194,6 @@ function showHome() {
   `;
 }
 
-/* 🔹 Footer Modal Logic */
 function showModal(type) {
   const modal = document.getElementById('footerModal');
   const modalText = document.getElementById('modalText');
