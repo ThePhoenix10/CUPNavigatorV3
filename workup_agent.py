@@ -30,7 +30,7 @@ def initialize_workup_agent():
 initialize_workup_agent()
 
 
-def _is_supported_breast_query(query: str):
+def _is_breast_query(query: str) -> bool:
     q = (query or "").lower()
     breast_signals = [
         "breast",
@@ -45,18 +45,28 @@ def _is_supported_breast_query(query: str):
         "ductal",
         "lobular",
     ]
+
     for s in breast_signals:
         if s in q:
             return True
     return False
 
 
-def _mentions_other_cancer_type(query: str):
+def _mentions_non_breast_cancer(query: str) -> bool:
     q = (query or "").lower()
-    other_signals = [
+
+    other_site_signals = [
+        "neck",
+        "head and neck",
+        "throat",
+        "larynx",
+        "orophary",
+        "nasophary",
+        "oral",
+        "tongue",
+        "hnscc",
         "lung",
         "nsclc",
-        "non-small cell",
         "small cell",
         "colon",
         "colorectal",
@@ -87,19 +97,16 @@ def _mentions_other_cancer_type(query: str):
         "myeloma",
         "sarcoma",
         "thyroid",
-        "head and neck",
-        "hnscc",
     ]
 
-    if "cancer" in q and "breast" not in q:
-        for s in other_signals:
-            if s in q:
-                return True
-        return False
-
-    for s in other_signals:
+    for s in other_site_signals:
         if s in q:
             return True
+
+    if "cancer" in q and "breast" not in q:
+        for s in other_site_signals:
+            if s in q:
+                return True
     return False
 
 
@@ -112,8 +119,8 @@ def run_workup_agent(query: str):
     if not query or not query.strip():
         return "Please provide a valid diagnostic query."
 
-    if _mentions_other_cancer_type(query) and not _is_supported_breast_query(query):
-        return "Currently Breast Cancer is supported. Work is InProgress for other cancer types."
+    if _mentions_non_breast_cancer(query) and not _is_breast_query(query):
+        return "Currently Breast Cancer is supported. Work is Inprogress for other cancer types."
 
     try:
         query_engine = index.as_query_engine(similarity_top_k=3)
