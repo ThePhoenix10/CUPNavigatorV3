@@ -15,7 +15,7 @@ Settings.embed_model = OpenAIEmbedding(model="text-embedding-3-small")
 index = None
 init_error = None
 
-
+#Test.
 def initialize_workup_agent():
     global index, init_error
     try:
