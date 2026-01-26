@@ -14,6 +14,7 @@ Settings.embed_model = OpenAIEmbedding(model="text-embedding-3-small")
 index = None
 init_error = None
 
+
 def initialize_therapy_agent():
     global index, init_error
     try:
@@ -32,7 +33,82 @@ def initialize_therapy_agent():
         init_error = str(e)
         index = None
 
+
 initialize_therapy_agent()
+
+
+def _is_breast_query(query: str) -> bool:
+    q = (query or "").lower()
+    breast_signals = [
+        "breast",
+        "mammary",
+        "tnbc",
+        "triple negative",
+        "her2",
+        "er+",
+        "pr+",
+        "estrogen receptor",
+        "progesterone receptor",
+        "ductal",
+        "lobular",
+    ]
+    for s in breast_signals:
+        if s in q:
+            return True
+    return False
+
+
+def _mentions_non_breast_cancer(query: str) -> bool:
+    q = (query or "").lower()
+    other_site_signals = [
+        "neck",
+        "head and neck",
+        "throat",
+        "larynx",
+        "orophary",
+        "nasophary",
+        "oral",
+        "tongue",
+        "hnscc",
+        "lung",
+        "nsclc",
+        "small cell",
+        "colon",
+        "colorectal",
+        "rectal",
+        "gastric",
+        "stomach",
+        "esophageal",
+        "pancreas",
+        "pancreatic",
+        "liver",
+        "hepatocellular",
+        "cholangi",
+        "biliary",
+        "prostate",
+        "ovarian",
+        "cervical",
+        "endometrial",
+        "uterine",
+        "renal",
+        "kidney",
+        "bladder",
+        "melanoma",
+        "glioblastoma",
+        "glioma",
+        "brain",
+        "leukemia",
+        "lymphoma",
+        "myeloma",
+        "sarcoma",
+        "thyroid",
+    ]
+    for s in other_site_signals:
+        if s in q:
+            return True
+    if "cancer" in q and "breast" not in q:
+        return True
+    return False
 
 
 def run_therapy_agent(query: str) -> str:
@@ -42,11 +118,14 @@ def run_therapy_agent(query: str) -> str:
         return f"Error initializing Therapy Agent: {init_error}"
 
     if not query or not query.strip():
-        return "Please provide a valid therapy query."
+        return "No results found."
+
+    # ✅ Hard-stop unsupported cancer types (prevents neck/lung/etc from getting LLM output)
+    if _mentions_non_breast_cancer(query) and not _is_breast_query(query):
+        return "No results found."
 
     try:
-        # Retrieve first and verify relevance before invoking LLM synthesis.
-        # This prevents unrelated/free-text inputs from producing hallucinated recommendations.
+        # ✅ Retrieval relevance gate (prevents random text from producing hallucinated therapy)
         retriever = index.as_retriever(similarity_top_k=3)
         nodes = retriever.retrieve(query)
 
@@ -58,16 +137,17 @@ def run_therapy_agent(query: str) -> str:
             if best_score is None or s > best_score:
                 best_score = s
 
-        # If retrieval is empty or too weak, return no results.
-        # (Threshold chosen to work with small guideline corpora.)
-        if not nodes or best_score is None or best_score < 0.20:
+        # Threshold tuned to block random queries while allowing real breast-related inputs.
+        if not nodes or best_score is None or best_score < 0.30:
             return "No results found."
 
+        # 🚫 Do not modify LLM code path; only reached for relevant breast queries.
         query_engine = index.as_query_engine(similarity_top_k=3)
         response = query_engine.query(
             f"Based on ASCO or NCCN guidelines, provide therapy recommendations for {query}. "
             f"Summarize targeted, chemo, or immunotherapy options concisely."
         )
         return response.response
+
     except Exception as e:
-        return f"Error during therapy retrieval: {str(e)}"
+        return "No results found."
