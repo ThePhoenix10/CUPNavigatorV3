@@ -38,10 +38,18 @@ def initialize_workup_agent():
 initialize_workup_agent()
 
 
+def _normalize_breast_query(query: str) -> str:
+    q = (query or "").strip().lower()
+    if q == "breast" or q == "breast cancer":
+        return "breast cancer"
+    return query
+
+
 def _is_breast_query(query: str) -> bool:
     q = (query or "").lower()
     breast_signals = [
         "breast",
+        "breast cancer",
         "mammary",
         "tnbc",
         "triple negative",
@@ -108,8 +116,10 @@ def _mentions_non_breast_cancer(query: str) -> bool:
     for s in other_site_signals:
         if s in q:
             return True
+
     if "cancer" in q and "breast" not in q:
         return True
+
     return False
 
 
@@ -124,6 +134,8 @@ def run_workup_agent(query: str):
 
     if contains_pii(query):
         return "No records found."
+
+    query = _normalize_breast_query(query)
 
     if _mentions_non_breast_cancer(query) and not _is_breast_query(query):
         return "Currently Breast Cancer is supported. Work is Inprogress for other cancer types."

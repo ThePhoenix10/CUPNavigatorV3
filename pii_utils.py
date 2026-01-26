@@ -30,7 +30,6 @@ def contains_pii(text: str) -> bool:
         "name:",
         "named ",
         "for ",
-        "to ",
         "share with",
         "send to",
         "email is",
