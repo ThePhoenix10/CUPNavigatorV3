@@ -30,6 +30,79 @@ def initialize_workup_agent():
 initialize_workup_agent()
 
 
+def _is_supported_breast_query(query: str):
+    q = (query or "").lower()
+    breast_signals = [
+        "breast",
+        "mammary",
+        "tnbc",
+        "triple negative",
+        "her2",
+        "er+",
+        "pr+",
+        "estrogen receptor",
+        "progesterone receptor",
+        "ductal",
+        "lobular",
+    ]
+    for s in breast_signals:
+        if s in q:
+            return True
+    return False
+
+
+def _mentions_other_cancer_type(query: str):
+    q = (query or "").lower()
+    other_signals = [
+        "lung",
+        "nsclc",
+        "non-small cell",
+        "small cell",
+        "colon",
+        "colorectal",
+        "rectal",
+        "gastric",
+        "stomach",
+        "esophageal",
+        "pancreas",
+        "pancreatic",
+        "liver",
+        "hepatocellular",
+        "cholangi",
+        "biliary",
+        "prostate",
+        "ovarian",
+        "cervical",
+        "endometrial",
+        "uterine",
+        "renal",
+        "kidney",
+        "bladder",
+        "melanoma",
+        "glioblastoma",
+        "glioma",
+        "brain",
+        "leukemia",
+        "lymphoma",
+        "myeloma",
+        "sarcoma",
+        "thyroid",
+        "head and neck",
+        "hnscc",
+    ]
+
+    if "cancer" in q and "breast" not in q:
+        for s in other_signals:
+            if s in q:
+                return True
+        return False
+
+    for s in other_signals:
+        if s in q:
+            return True
+    return False
+
+
 def run_workup_agent(query: str):
     global index, init_error
 
@@ -38,6 +111,9 @@ def run_workup_agent(query: str):
 
     if not query or not query.strip():
         return "Please provide a valid diagnostic query."
+
+    if _mentions_other_cancer_type(query) and not _is_supported_breast_query(query):
+        return "Currently Breast Cancer is supported. Work is InProgress for other cancer types."
 
     try:
         query_engine = index.as_query_engine(similarity_top_k=3)

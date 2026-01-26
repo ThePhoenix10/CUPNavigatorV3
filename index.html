@@ -104,7 +104,23 @@ async function runAgent(agent) {
       return;
     }
 
-    if (typeof data.result === "object" && data.result.predicted_class) {
+    if (typeof data.result === "object" && data.result && data.result.no_results) {
+      if (agent === "tumor") {
+        output.innerHTML = `
+          <div class="result-title">Tumor Origin Classifier Result:</div>
+          <div class="result-body">
+            <div><b>No results found.</b></div>
+          </div>
+        `;
+      } else {
+        output.innerHTML = `
+          <div class="result-body">
+            <div><b>No results found.</b></div>
+          </div>
+        `;
+      }
+    }
+    else if (typeof data.result === "object" && data.result.predicted_class) {
       output.innerHTML = `
         <div class="result-title">Tumor Origin Classifier Result:</div>
         <div class="result-body">
