@@ -1,10 +1,11 @@
 import os
 import json
 import openai
-from llama_index.core import VectorStoreIndex, Document, StorageContext, load_index_from_storage
+from llama_index.core import VectorStoreIndex, Document
 from llama_index.llms.openai import OpenAI
 from llama_index.embeddings.openai import OpenAIEmbedding
 from llama_index.core.settings import Settings
+from pii_utils import contains_pii
 
 openai.api_key = os.getenv("OPENAI_API_KEY")
 
@@ -14,18 +15,25 @@ Settings.embed_model = OpenAIEmbedding(model="text-embedding-3-small")
 index = None
 init_error = None
 
+
 def initialize_workup_agent():
     global index, init_error
     try:
         with open("therapy_data/therapy.json", "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        documents = [Document(text=f"{k}: {v}") for k, v in data.items()]
+        if isinstance(data, dict):
+            documents = [Document(text=f"{k}: {v}") for k, v in data.items()]
+        elif isinstance(data, list):
+            documents = [Document(text=json.dumps(item)) for item in data]
+        else:
+            documents = [Document(text=str(data))]
 
         index = VectorStoreIndex.from_documents(documents)
     except Exception as e:
         init_error = str(e)
         index = None
+
 
 initialize_workup_agent()
 
@@ -44,8 +52,8 @@ def _is_breast_query(query: str) -> bool:
         "progesterone receptor",
         "ductal",
         "lobular",
+        "luminal",
     ]
-
     for s in breast_signals:
         if s in q:
             return True
@@ -54,7 +62,6 @@ def _is_breast_query(query: str) -> bool:
 
 def _mentions_non_breast_cancer(query: str) -> bool:
     q = (query or "").lower()
-
     other_site_signals = [
         "neck",
         "head and neck",
@@ -98,15 +105,11 @@ def _mentions_non_breast_cancer(query: str) -> bool:
         "sarcoma",
         "thyroid",
     ]
-
     for s in other_site_signals:
         if s in q:
             return True
-
     if "cancer" in q and "breast" not in q:
-        for s in other_site_signals:
-            if s in q:
-                return True
+        return True
     return False
 
 
@@ -117,17 +120,37 @@ def run_workup_agent(query: str):
         return f"Error initializing Workup Agent: {init_error}"
 
     if not query or not query.strip():
-        return "Please provide a valid diagnostic query."
+        return "No results found."
+
+    if contains_pii(query):
+        return "No records found."
 
     if _mentions_non_breast_cancer(query) and not _is_breast_query(query):
         return "Currently Breast Cancer is supported. Work is Inprogress for other cancer types."
 
+    if not _is_breast_query(query):
+        return "No results found."
+
     try:
+        retriever = index.as_retriever(similarity_top_k=3)
+        nodes = retriever.retrieve(query)
+
+        best_score = None
+        for n in nodes or []:
+            s = getattr(n, "score", None)
+            if s is None:
+                continue
+            if best_score is None or s > best_score:
+                best_score = s
+
+        if not nodes or best_score is None or best_score < 0.30:
+            return "No results found."
+
         query_engine = index.as_query_engine(similarity_top_k=3)
         response = query_engine.query(
             f"Provide a concise NCCN-based diagnostic workup plan for {query}. "
             f"List key steps, imaging modalities, and biomarker testing if relevant."
         )
         return response.response
-    except Exception as e:
-        return f"Error during query: {str(e)}"
+    except Exception:
+        return "No results found."
