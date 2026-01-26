@@ -28,6 +28,7 @@ def predict_tumor_origin(genes):
     """
     Predicts tumor origin given a list of mutated genes.
     Returns dict: {predicted_class, confidence, input_genes} or {error: str}
+    If no valid genes are detected, returns {no_results: True, input_genes: ...}
     """
     if model is None:
         return {"error": f"Model could not be loaded: {model_error}"}
@@ -43,10 +44,19 @@ def predict_tumor_origin(genes):
         n_genes = len(gene_list)
         input_vector = np.zeros(n_genes)
 
+        valid_gene_count = 0
+
         for gene in genes:
             if gene in gene_list:
                 idx = gene_list.index(gene)
                 input_vector[idx] = 1
+                valid_gene_count += 1
+
+        if valid_gene_count == 0:
+            return {
+                "no_results": True,
+                "input_genes": ", ".join(genes)
+            }
 
         input_vector = input_vector.reshape(1, -1)
 

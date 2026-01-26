@@ -45,6 +45,24 @@ def run_therapy_agent(query: str) -> str:
         return "Please provide a valid therapy query."
 
     try:
+        # Retrieve first and verify relevance before invoking LLM synthesis.
+        # This prevents unrelated/free-text inputs from producing hallucinated recommendations.
+        retriever = index.as_retriever(similarity_top_k=3)
+        nodes = retriever.retrieve(query)
+
+        best_score = None
+        for n in nodes or []:
+            s = getattr(n, "score", None)
+            if s is None:
+                continue
+            if best_score is None or s > best_score:
+                best_score = s
+
+        # If retrieval is empty or too weak, return no results.
+        # (Threshold chosen to work with small guideline corpora.)
+        if not nodes or best_score is None or best_score < 0.20:
+            return "No results found."
+
         query_engine = index.as_query_engine(similarity_top_k=3)
         response = query_engine.query(
             f"Based on ASCO or NCCN guidelines, provide therapy recommendations for {query}. "
