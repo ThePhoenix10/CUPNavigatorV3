@@ -1,0 +1,73 @@
+# =========================
+# Secrets / Environment
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyd
+*.pyo
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Logs
+*.log
+
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# SQLite temp files / backups
+# (keep the main DB, ignore temp + backups)
+# =========================
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+
+# Your project has a backup like:
+# therapy_lookup/db/therapy.db.bak_20251226_195307
+*.db.bak_*
+*.bak_*
+
+# Ignore any backup DBs inside the therapy DB folder
+therapy_lookup/db/*.bak_*
+therapy_lookup/db/*.db.bak_*
+
+# IMPORTANT: keep your main DB
+!therapy_lookup/db/therapy.db
+
+# =========================
+# Optional: Large local artifacts (uncomment if you DON'T want them committed)
+# =========================
+# final_model.h5
+# *.pkl
+# MSK-MetTropism.csv
+# Civic-Temp.xlsx

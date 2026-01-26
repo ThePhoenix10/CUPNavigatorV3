@@ -5,6 +5,7 @@ from llama_index.core import VectorStoreIndex, Document
 from llama_index.embeddings.openai import OpenAIEmbedding
 from llama_index.llms.openai import OpenAI
 from llama_index.core.settings import Settings
+from pii_utils import contains_pii
 
 openai.api_key = os.getenv("OPENAI_API_KEY")
 
@@ -51,6 +52,7 @@ def _is_breast_query(query: str) -> bool:
         "progesterone receptor",
         "ductal",
         "lobular",
+        "luminal",
     ]
     for s in breast_signals:
         if s in q:
@@ -106,8 +108,10 @@ def _mentions_non_breast_cancer(query: str) -> bool:
     for s in other_site_signals:
         if s in q:
             return True
+
     if "cancer" in q and "breast" not in q:
         return True
+
     return False
 
 
@@ -120,12 +124,16 @@ def run_therapy_agent(query: str) -> str:
     if not query or not query.strip():
         return "No results found."
 
-    # ✅ Hard-stop unsupported cancer types (prevents neck/lung/etc from getting LLM output)
+    if contains_pii(query):
+        return "No records found."
+
     if _mentions_non_breast_cancer(query) and not _is_breast_query(query):
+        return "Currently Breast Cancer is supported. Work is Inprogress for other cancer types."
+
+    if not _is_breast_query(query):
         return "No results found."
 
     try:
-        # ✅ Retrieval relevance gate (prevents random text from producing hallucinated therapy)
         retriever = index.as_retriever(similarity_top_k=3)
         nodes = retriever.retrieve(query)
 
@@ -137,11 +145,9 @@ def run_therapy_agent(query: str) -> str:
             if best_score is None or s > best_score:
                 best_score = s
 
-        # Threshold tuned to block random queries while allowing real breast-related inputs.
         if not nodes or best_score is None or best_score < 0.30:
             return "No results found."
 
-        # 🚫 Do not modify LLM code path; only reached for relevant breast queries.
         query_engine = index.as_query_engine(similarity_top_k=3)
         response = query_engine.query(
             f"Based on ASCO or NCCN guidelines, provide therapy recommendations for {query}. "
@@ -149,5 +155,5 @@ def run_therapy_agent(query: str) -> str:
         )
         return response.response
 
-    except Exception as e:
+    except Exception:
         return "No results found."
