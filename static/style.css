@@ -199,7 +199,7 @@ button:hover {
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-top: 50px;
+  margin-top: 40px;
   margin-bottom: 30px;
 }
 
@@ -236,6 +236,8 @@ button:hover {
   color: #03254c;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   text-align: center;
+  max-width: 900px;
+  line-height: 1.5;
 }
 
 /* 🚨 Error & Success */
@@ -368,3 +370,36 @@ button:hover {
     position: relative;
   }
 }
+
+/* 🪟 Footer Modal (hidden until a footer link is clicked) */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  color: #03254c;
+  margin: 15% auto;
+  padding: 20px 30px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #666;
+}
+
+.close:hover { color: #000; }
