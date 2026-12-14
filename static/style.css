@@ -31,7 +31,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;          /* reduced side padding */
-  height: 80px;
+  height: 60px;            /* tighter header */
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -40,17 +40,17 @@ body {
 .navbar-left {
   display: flex;
   align-items: center;
-  gap: 1px;                 /* tighter spacing between logo & text */
+  gap: 8px;                 /* spacing between logo & text */
   cursor: pointer;
   margin-left: 0;
 }
 
 .logo {
-  height: 150px;             /* well-sized logo */
+  height: 120px;            /* logo PNG has lots of white padding */
   width: auto;
   display: block;
   object-fit: contain;
-  margin-left: 0;           /* stick to far left edge */
+  margin: -30px -58px -30px -17px; /* trim the image's built-in whitespace */
   align-items: left;
 }
 
